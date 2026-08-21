@@ -8,6 +8,11 @@ import (
 	"text/template"
 )
 
+const (
+	qrCodeImageSize = "200x200"
+	qrCodeService   = "https://api.qrserver.com/v1/create-qr-code/"
+)
+
 // TemplateContext is an interface that allows both campaigns and email
 // requests to have a PhishingTemplateContext generated for them.
 type TemplateContext interface {
@@ -22,6 +27,8 @@ type PhishingTemplateContext struct {
 	URL         string
 	Tracker     string
 	TrackingURL string
+	QRCodeURL   string
+	QRImageTag  string
 	RId         string
 	BaseURL     string
 	BaseRecipient
@@ -61,15 +68,34 @@ func NewPhishingTemplateContext(ctx TemplateContext, r BaseRecipient, rid string
 	trackingURL.Path = path.Join(trackingURL.Path, "/track")
 	trackingURL.RawQuery = q.Encode()
 
+	qrCodeURL, err := buildQRCodeURL(phishURL.String())
+	if err != nil {
+		return PhishingTemplateContext{}, err
+	}
+
 	return PhishingTemplateContext{
 		BaseRecipient: r,
 		BaseURL:       baseURL.String(),
 		URL:           phishURL.String(),
 		TrackingURL:   trackingURL.String(),
+		QRCodeURL:     qrCodeURL,
+		QRImageTag:    "<img alt='QR Code' src='" + qrCodeURL + "'/>",
 		Tracker:       "<img alt='' style='display: none' src='" + trackingURL.String() + "'/>",
 		From:          fn,
 		RId:           rid,
 	}, nil
+}
+
+func buildQRCodeURL(phishURL string) (string, error) {
+	qrURL, err := url.Parse(qrCodeService)
+	if err != nil {
+		return "", err
+	}
+	query := qrURL.Query()
+	query.Set("size", qrCodeImageSize)
+	query.Set("data", phishURL)
+	qrURL.RawQuery = query.Encode()
+	return qrURL.String(), nil
 }
 
 // ExecuteTemplate creates a templated string based on the provided

@@ -67,6 +67,59 @@ var capitalize = function (string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
 }
 
+var DATETIME_FORMAT = "YYYY-MM-DD HH:mm:ss"
+var DATETIME_MINUTE_FORMAT = "YYYY-MM-DD HH:mm"
+var STATUS_TRANSLATIONS = {
+    "Email Sent": "邮件已发送",
+    "Emails Sent": "邮件已发送",
+    "In progress": "进行中",
+    "Queued": "排队中",
+    "Completed": "已完成",
+    "Email Opened": "邮件已打开",
+    "Email Reported": "邮件已上报",
+    "Clicked Link": "已点击链接",
+    "Success": "成功",
+    "Error": "错误",
+    "Error Sending Email": "邮件发送失败",
+    "Submitted Data": "已提交数据",
+    "Unknown": "未知",
+    "Sending": "发送中",
+    "Campaign Created": "活动已创建",
+    "Retrying": "重试中",
+    "Scheduled": "已计划"
+}
+var ROLE_TRANSLATIONS = {
+    "admin": "管理员",
+    "user": "普通用户",
+    "Admin": "管理员",
+    "User": "普通用户"
+}
+
+function translateStatus(status) {
+    return STATUS_TRANSLATIONS[status] || status
+}
+window.translateStatus = translateStatus
+
+function translateRole(role) {
+    return ROLE_TRANSLATIONS[role] || role
+}
+window.translateRole = translateRole
+
+function formatDateTime(date) {
+    return moment(date).format(DATETIME_FORMAT)
+}
+window.formatDateTime = formatDateTime
+
+function formatUtcDateTime(date) {
+    return moment.utc(date).local().format(DATETIME_FORMAT)
+}
+window.formatUtcDateTime = formatUtcDateTime
+
+function formatDateTimeMinute(date) {
+    return moment(date).format(DATETIME_MINUTE_FORMAT)
+}
+window.formatDateTimeMinute = formatDateTimeMinute
+
 /*
 Define our API Endpoints
 */
@@ -306,7 +359,34 @@ $(document).ready(function () {
             $this.addClass('active');
         }
     })
-    $.fn.dataTable.moment('MMMM Do YYYY, h:mm:ss a');
+    $.extend(true, $.fn.dataTable.defaults, {
+        language: {
+            decimal: "",
+            emptyTable: "表格中没有数据",
+            info: "显示第 _START_ 到 _END_ 条，共 _TOTAL_ 条",
+            infoEmpty: "显示第 0 到 0 条，共 0 条",
+            infoFiltered: "(从 _MAX_ 条记录中筛选)",
+            infoPostFix: "",
+            thousands: ",",
+            lengthMenu: "每页显示 _MENU_ 条",
+            loadingRecords: "加载中...",
+            processing: "处理中...",
+            search: "搜索：",
+            zeroRecords: "没有匹配结果",
+            paginate: {
+                first: "首页",
+                last: "末页",
+                next: "下一页",
+                previous: "上一页"
+            },
+            aria: {
+                sortAscending: ": 激活以升序排序",
+                sortDescending: ": 激活以降序排序"
+            }
+        }
+    })
+    $.fn.dataTable.moment(DATETIME_FORMAT);
+    $.fn.dataTable.moment(DATETIME_MINUTE_FORMAT);
     // Setup tooltips
     $('[data-toggle="tooltip"]').tooltip()
 });

@@ -24,6 +24,8 @@ func (s *ModelsSuite) TestAttachment(c *check.C) {
 		BaseURL:     "http://testurl.com",
 		URL:         "http://testurl.com/?rid=1234567",
 		TrackingURL: "http://testurl.local/track?rid=1234567",
+		QRCodeURL:   "https://api.qrserver.com/v1/create-qr-code/?data=http%3A%2F%2Ftesturl.com%2F%3Frid%3D1234567&size=200x200",
+		QRImageTag:  "<img alt='QR Code' src='https://api.qrserver.com/v1/create-qr-code/?data=http%3A%2F%2Ftesturl.com%2F%3Frid%3D1234567&size=200x200'/>",
 		Tracker:     "<img alt='' style='display: none' src='http://testurl.local/track?rid=1234567'/>",
 		From:        "From Address",
 		RId:         "1234567",

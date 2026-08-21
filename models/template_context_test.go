@@ -40,6 +40,9 @@ func (s *ModelsSuite) TestNewTemplateContext(c *check.C) {
 		From:          "From Address",
 		RId:           r.RId,
 	}
+	expected.QRCodeURL, err = buildQRCodeURL(expected.URL)
+	c.Assert(err, check.Equals, nil)
+	expected.QRImageTag = "<img alt='QR Code' src='" + expected.QRCodeURL + "'/>"
 	expected.Tracker = "<img alt='' style='display: none' src='" + expected.TrackingURL + "'/>"
 	got, err := NewPhishingTemplateContext(ctx, r.BaseRecipient, r.RId)
 	c.Assert(err, check.Equals, nil)

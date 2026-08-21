@@ -4,7 +4,7 @@ let users = []
 const save = (id) => {
     // Validate that the passwords match
     if ($("#password").val() !== $("#confirm_password").val()) {
-        modalError("Passwords must match.")
+        modalError("两次输入的密码不一致。")
         return
     }
     let user = {
@@ -21,7 +21,7 @@ const save = (id) => {
         user.id = id
         api.userId.put(user)
             .success((data) => {
-                successFlash("User " + escapeHtml(user.username) + " updated successfully!")
+                successFlash("用户 " + escapeHtml(user.username) + " 更新成功！")
                 load()
                 dismiss()
                 $("#modal").modal('hide')
@@ -34,7 +34,7 @@ const save = (id) => {
         // to /user
         api.users.post(user)
             .success((data) => {
-                successFlash("User " + escapeHtml(user.username) + " registered successfully!")
+                successFlash("用户 " + escapeHtml(user.username) + " 创建成功！")
                 load()
                 dismiss()
                 $("#modal").modal('hide')
@@ -62,11 +62,11 @@ const edit = (id) => {
     })
     $("#role").select2()
     if (id == -1) {
-        $("#userModalLabel").text("New User")
+        $("#userModalLabel").text("新建用户")
         $("#role").val("user")
         $("#role").trigger("change")
     } else {
-        $("#userModalLabel").text("Edit User")
+        $("#userModalLabel").text("编辑用户")
         api.userId.get(id)
             .success((user) => {
                 $("#username").val(user.username)
@@ -79,7 +79,7 @@ const edit = (id) => {
                 }
             })
             .error(function () {
-                errorFlash("Error fetching user")
+                errorFlash("获取用户信息失败")
             })
     }
 }
@@ -91,19 +91,19 @@ const deleteUser = (id) => {
     }
     if (user.username == "admin") {
         Swal.fire({
-            title: "Unable to Delete User",
-            text: "The user account " + escapeHtml(user.username) + " cannot be deleted.",
+            title: "无法删除用户",
+            text: "用户账号 " + escapeHtml(user.username) + " 无法删除。",
             type: "info"
         });
         return
     }
     Swal.fire({
-        title: "Are you sure?",
-        text: "This will delete the account for " + escapeHtml(user.username) + " as well as all of the objects they have created.\n\nThis can't be undone!",
+        title: "确认删除用户？",
+        text: "这将删除 " + escapeHtml(user.username) + " 的账号及其创建的所有对象。\n\n删除后无法恢复！",
         type: "warning",
         animation: false,
         showCancelButton: true,
-        confirmButtonText: "Delete",
+        confirmButtonText: "删除",
         confirmButtonColor: "#428bca",
         reverseButtons: true,
         allowOutsideClick: false,
@@ -124,8 +124,8 @@ const deleteUser = (id) => {
     }).then(function (result) {
         if (result.value){
             Swal.fire(
-                'User Deleted!',
-                "The user account for " + escapeHtml(user.username) + " and all associated objects have been deleted!",
+                '用户已删除',
+                "用户 " + escapeHtml(user.username) + " 及其关联对象已被删除！",
                 'success'
             );
         }
@@ -141,12 +141,12 @@ const impersonate = (id) => {
         return
     }
     Swal.fire({
-        title: "Are you sure?",
-        html: "You will be logged out of your account and logged in as <strong>" + escapeHtml(user.username) + "</strong>",
+        title: "确认切换用户？",
+        html: "你将退出当前账号，并以 <strong>" + escapeHtml(user.username) + "</strong> 身份登录。",
         type: "warning",
         animation: false,
         showCancelButton: true,
-        confirmButtonText: "Swap User",
+        confirmButtonText: "切换用户",
         confirmButtonColor: "#428bca",
         reverseButtons: true,
         allowOutsideClick: false,
@@ -162,11 +162,11 @@ const impersonate = (id) => {
           }).then((response) => {
                 if (response.status == 200) {
                     Swal.fire({
-                        title: "Success!",
-                        html: "Successfully changed to user <strong>" + escapeHtml(user.username) + "</strong>.",
+                        title: "切换成功",
+                        html: "已成功切换到用户 <strong>" + escapeHtml(user.username) + "</strong>。",
                         type: "success",
                         showCancelButton: false,
-                        confirmButtonText: "Home",
+                        confirmButtonText: "返回首页",
                         allowOutsideClick: false,
                     }).then((result) => {
                         if (result.value) {
@@ -174,9 +174,9 @@ const impersonate = (id) => {
                         }});
                 } else {
                     Swal.fire({
-                        title: "Error!",
+                        title: "错误",
                         type: "error",
-                        html: "Failed to change to user <strong>" + escapeHtml(user.username) + "</strong>.",
+                        html: "切换到用户 <strong>" + escapeHtml(user.username) + "</strong> 失败。",
                         showCancelButton: false,
                     })
                 }
@@ -205,11 +205,11 @@ const load = () => {
             $.each(users, (i, user) => {
                 lastlogin = ""
                 if (user.last_login != "0001-01-01T00:00:00Z") {
-                    lastlogin = moment(user.last_login).format('MMMM Do YYYY, h:mm:ss a')
+                    lastlogin = formatDateTime(user.last_login)
                 }
                 userRows.push([
                     escapeHtml(user.username),
-                    escapeHtml(user.role.name),
+                    escapeHtml(translateRole(user.role.name)),
                     lastlogin,
                     "<div class='pull-right'>\
                     <button class='btn btn-warning impersonate_button' data-user-id='" + user.id + "'>\
@@ -226,7 +226,7 @@ const load = () => {
             userTable.rows.add(userRows).draw();
         })
         .error(() => {
-            errorFlash("Error fetching users")
+            errorFlash("获取用户列表失败")
         })
 }
 

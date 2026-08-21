@@ -1,47 +1,57 @@
 var TEMPLATE_TAGS = [{
         id: 1,
         name: 'RId',
-        description: 'The unique ID for the recipient.'
+        description: '收件人的唯一 ID。'
     },
     {
         id: 2,
         name: 'FirstName',
-        description: 'The recipient\'s first name.'
+        description: '收件人的名。'
     },
     {
         id: 3,
         name: 'LastName',
-        description: 'The recipient\'s last name.'
+        description: '收件人的姓。'
     },
     {
         id: 4,
         name: 'Position',
-        description: 'The recipient\'s position.'
+        description: '收件人的职位。'
     },
     {
         id: 5,
         name: 'From',
-        description: 'The address emails are sent from.'
+        description: '邮件发件地址。'
     },
     {
         id: 6,
         name: 'TrackingURL',
-        description: 'The URL to track emails being opened.'
+        description: '用于跟踪邮件打开情况的 URL。'
     },
     {
         id: 7,
         name: 'Tracker',
-        description: 'An HTML tag that adds a hidden tracking image (recommended instead of TrackingURL).'
+        description: '插入隐藏跟踪图片的 HTML 标签（推荐优先使用它，而不是 TrackingURL）。'
     },
     {
         id: 8,
         name: 'URL',
-        description: 'The URL to your Gophish listener.'
+        description: '你的 Gophish 监听地址。'
     },
     {
         id: 9,
         name: 'BaseURL',
-        description: 'The base URL with the path and rid parameter stripped. Useful for making links to static files.'
+        description: '移除路径与 rid 参数后的基础 URL，适合拼接静态资源链接。'
+    },
+    {
+        id: 10,
+        name: 'QRCodeURL',
+        description: '当前钓鱼链接对应的二维码图片地址，可用于自定义 <img> 标签。'
+    },
+    {
+        id: 11,
+        name: 'QRImageTag',
+        description: '包含当前钓鱼链接二维码的 HTML <img> 标签，可直接插入邮件 HTML。'
     }
 ];
 

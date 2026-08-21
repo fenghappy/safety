@@ -1,49 +1,57 @@
-import zxcvbn from 'zxcvbn';
-
 const StrengthMapping = {
     0: {
         class: 'danger',
         width: '10%',
-        status: 'Very Weak'
+        status: '非常弱'
     },
     1: {
         class: 'danger',
         width: '25%',
-        status: 'Very Weak'
+        status: '非常弱'
     },
     2: {
         class: 'warning',
         width: '50%',
-        status: 'Weak'
+        status: '弱'
     },
     3: {
         class: 'success',
         width: '75%',
-        status: 'Good'
+        status: '良好'
     },
     4: {
         class: 'success',
         width: '100%',
-        status: 'Very Good'
+        status: '非常好'
     }
 }
 
 const Progress = document.getElementById("password-strength-container")
 const ProgressBar = document.getElementById("password-strength-bar")
 const StrengthDescription = document.getElementById("password-strength-description")
+const PasswordInput = document.getElementById("password")
+
+const scorePassword = (candidate) => {
+    let score = 0
+    if (candidate.length >= 8) score += 1
+    if (candidate.length >= 12) score += 1
+    if (/[A-Z]/.test(candidate) && /[a-z]/.test(candidate)) score += 1
+    if (/\d/.test(candidate) && /[^A-Za-z0-9]/.test(candidate)) score += 1
+    return Math.min(score, 4)
+}
 
 const updatePasswordStrength = (e) => {
     const candidate = e.target.value
-    // If there is no password, clear out the progress bar
+    if (!Progress || !ProgressBar || !StrengthDescription) {
+        return
+    }
     if (!candidate) {
         ProgressBar.style.width = 0
         StrengthDescription.textContent = ""
         Progress.classList.add("hidden")
         return
     }
-    const score = zxcvbn(candidate).score
-    const evaluation = StrengthMapping[score]
-    // Update the progress bar
+    const evaluation = StrengthMapping[scorePassword(candidate)]
     ProgressBar.classList = `progress-bar progress-bar-${evaluation.class}`
     ProgressBar.style.width = evaluation.width
     StrengthDescription.textContent = evaluation.status
@@ -51,4 +59,6 @@ const updatePasswordStrength = (e) => {
     Progress.classList.remove("hidden")
 }
 
-document.getElementById("password").addEventListener("input", updatePasswordStrength)
+if (PasswordInput) {
+    PasswordInput.addEventListener("input", updatePasswordStrength)
+}

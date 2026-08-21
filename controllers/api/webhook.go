@@ -84,6 +84,10 @@ func (as *Server) ValidateWebhook(w http.ResponseWriter, r *http.Request) {
 	type validationEvent struct {
 		Success bool `json:"success"`
 	}
+	type validationResponse struct {
+		Webhook models.Webhook          `json:"webhook"`
+		Result  webhook.DeliveryResult  `json:"result"`
+	}
 	switch {
 	case r.Method == "POST":
 		vars := mux.Vars(r)
@@ -95,11 +99,21 @@ func (as *Server) ValidateWebhook(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		payload := validationEvent{Success: true}
-		err = webhook.Send(webhook.EndPoint{URL: wh.URL, Secret: wh.Secret}, payload)
+		result, err := webhook.SendWithResult(webhook.EndPoint{URL: wh.URL, Secret: wh.Secret}, payload)
 		if err != nil {
-			JSONResponse(w, models.Response{Success: false, Message: err.Error()}, http.StatusBadRequest)
+			JSONResponse(w, models.Response{
+				Success: false,
+				Message: err.Error(),
+				Data: validationResponse{
+					Webhook: wh,
+					Result:  result,
+				},
+			}, http.StatusBadRequest)
 			return
 		}
-		JSONResponse(w, wh, http.StatusOK)
+		JSONResponse(w, validationResponse{
+			Webhook: wh,
+			Result:  result,
+		}, http.StatusOK)
 	}
 }
