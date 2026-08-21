@@ -5,38 +5,64 @@ Gophish
 
 ![Build Status](https://github.com/gophish/gophish/workflows/CI/badge.svg) [![GoDoc](https://godoc.org/github.com/gophish/gophish?status.svg)](https://godoc.org/github.com/gophish/gophish)
 
-Gophish: Open-Source Phishing Toolkit
+基于 Gophish 的中文化网络钓鱼演练工具
 
-[Gophish](https://getgophish.com) is an open-source phishing toolkit designed for businesses and penetration testers. It provides the ability to quickly and easily setup and execute phishing engagements and security awareness training.
+本项目基于 [Gophish](https://getgophish.com) 二次修改，主要面向中文使用场景，增加了界面中文化、Webhook 提示增强、飞书机器人适配，以及模板二维码变量支持等能力，方便在企业内部开展安全演练与培训。
 
-### Install
+### 安装
 
-Installation of Gophish is dead-simple - just download and extract the zip containing the [release for your system](https://github.com/gophish/gophish/releases/), and run the binary. Gophish has binary releases for Windows, Mac, and Linux platforms.
+安装方式很简单：下载并解压适用于你系统的 [Gophish 发布包](https://github.com/gophish/gophish/releases/)，然后直接运行对应二进制即可。Gophish 官方提供 Windows、macOS、Linux 平台的预编译版本。
 
-### Building From Source
-**If you are building from source, please note that Gophish requires Go v1.10 or above!**
+### 从源码构建
 
-To build Gophish from source, simply run ```git clone https://github.com/gophish/gophish.git``` and ```cd``` into the project source directory. Then, run ```go build```. After this, you should have a binary called ```gophish``` in the current directory.
+**如果你要从源码构建，请确保 Go 版本不低于 1.10。**
+
+```bash
+git clone https://github.com/gophish/gophish.git
+cd gophish
+go build
+```
+
+构建完成后，当前目录下会生成 `gophish` 可执行文件。
 
 ### Docker
-You can also use Gophish via the official Docker container [here](https://hub.docker.com/r/gophish/gophish/).
 
-### Setup
-After running the Gophish binary, open an Internet browser to https://localhost:3333 and login with the default username and password listed in the log output.
-e.g.
-```
+如果你更习惯容器方式，也可以直接使用官方 Docker 镜像：
+[https://hub.docker.com/r/gophish/gophish/](https://hub.docker.com/r/gophish/gophish/)
+
+### 初始使用
+
+启动 Gophish 后，在浏览器中打开管理后台地址，然后使用日志里输出的默认管理员账号密码登录。
+
+示例：
+
+```text
 time="2020-07-29T01:24:08Z" level=info msg="Please login with the username admin and the password 4304d5255378177d"
 ```
 
-Releases of Gophish prior to v0.10.1 have a default username of `admin` and password of `gophish`.
+`v0.10.1` 之前的旧版本默认账号密码是：
 
-### Documentation
+- 用户名：`admin`
+- 密码：`gophish`
 
-Documentation can be found on our [site](http://getgophish.com/documentation). Find something missing? Let us know by filing an issue!
+### 文档
 
-### Issues
+官方文档地址：
+[http://getgophish.com/documentation](http://getgophish.com/documentation)
 
-Find a bug? Want more features? Find something missing in the documentation? Let us know! Please don't hesitate to [file an issue](https://github.com/gophish/gophish/issues/new) and we'll get right on it.
+### 当前改动说明
+
+本仓库在保留 Gophish 原始能力的基础上，重点增加了以下适配：
+
+- 管理界面中文化
+- 登录模板相关中文提示优化
+- Webhook 测试结果增强显示
+- 飞书机器人消息推送格式适配
+- 模板变量中增加钓鱼链接二维码能力
+
+### 问题反馈
+
+如果你发现问题、缺少文档，或者希望继续补充中文化与本地化能力，可以基于本仓库继续修改。
 
 ### License
 ```

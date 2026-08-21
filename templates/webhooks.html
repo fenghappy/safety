@@ -7,7 +7,8 @@
     <div class="row">
         <button type="button" class="btn btn-primary" id="new_button" data-toggle="modal" data-backdrop="static"
             data-webhook-id="-1" data-target="#modal">
-            <i class="fa fa-plus"></i> 新建 Webhook</button>
+            <i class="fa fa-plus"></i> 新建 Webhook
+        </button>
     </div>
     &nbsp;
     <div id="loading">
@@ -18,8 +19,8 @@
             <thead>
                 <tr>
                     <th class="col-md-2 no-sort">名称</th>
-                    <th class="col-md-2 no-sort">URL</th>
-                    <th class="col-md-2 no-">启用状态</th>
+                    <th class="col-md-4 no-sort">URL</th>
+                    <th class="col-md-2 no-sort">启用状态</th>
                     <th class="col-md-2 no-sort"></th>
                 </tr>
             </thead>
@@ -29,7 +30,6 @@
     </div>
 </div>
 
-<!-- Modal -->
 <div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="modalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -41,27 +41,37 @@
             </div>
             <div class="modal-body" id="modal_body">
                 <div class="row" id="modal.flashes"></div>
-                <label class="control-label" for="title">名称：</label>
+
+                <label class="control-label" for="name">名称</label>
                 <div class="form-group">
                     <input type="text" class="form-control" placeholder="名称" id="name" required autofocus />
                 </div>
 
-                <label class="control-label" for="url">URL：</label>
+                <label class="control-label" for="url">URL</label>
                 <div class="form-group">
                     <input type="text" class="form-control" placeholder="https://example.com/webhook1" id="url" required />
                 </div>
 
-                <label class="control-label" for="secret">密钥：</label>
+                <label class="control-label" for="secret">密钥</label>
                 <div class="form-group">
                     <input type="text" class="form-control" placeholder="密钥" id="secret" required />
                 </div>
 
                 <div class="checkbox checkbox-primary">
                     <input type="checkbox" id="is_active" value="true" />
-                    <label for="is_active">启用 <i class="fa fa-question-circle"
-                            data-toggle="tooltip" data-placement="right"
-                            title="只有启用的 webhook 才会接收数据"></i>
+                    <label for="is_active">
+                        启用
+                        <i class="fa fa-question-circle"
+                            data-toggle="tooltip"
+                            data-placement="right"
+                            title="只有启用的 Webhook 才会接收数据"></i>
                     </label>
+                </div>
+
+                <div class="alert alert-info" style="margin-top: 15px;">
+                    提示：如果你使用的是飞书机器人，请填写飞书自定义机器人的 Webhook 地址。
+                    如开启了签名校验，请把飞书机器人的签名密钥填写到“密钥”字段中。
+                    当前实现已参考 Gophish 的 Webhook 机制做了增强，测试时会尽量展示远端平台返回的真实结果。
                 </div>
             </div>
             <div class="modal-footer">
@@ -71,8 +81,8 @@
         </div>
     </div>
 </div>
+{{end}}
 
-
-{{end}} {{define "scripts"}}
+{{define "scripts"}}
 <script src="/js/src/app/webhooks.js"></script>
 {{end}}
